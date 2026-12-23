@@ -14,9 +14,17 @@
   <a href="https://github.com">
     <img src="https://shields.io⬇_Download_Latest_APK-v4.4.0-success?style=for-the-badge" alt="Download APK" />
   </a>
+<p align="center">
+  <b>Version: 4.4.0</b> &nbsp;•&nbsp;
+  <b>Android 8.0+</b> &nbsp;•&nbsp;
+  <b>Kotlin & Jetpack Compose</b>
 </p>
 
----
+<p align="center">
+  <a href="../releases/latest">
+    <b>⬇️ Скачать последний APK / Download Latest APK (v4.4.0)</b>
+  </a>
+</p>
 
 ## 🇷🇺 Описание (Русский)
 
