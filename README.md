@@ -40,8 +40,6 @@
 
 ---
 
-* **System Tweaks & Settings:** Configure Private DNS, display DPI, refresh rate, default launcher, and `system`, `secure`, or `global` tables.
-
 ### Build from Source
 ```bash
 ./gradlew assembleRelease
