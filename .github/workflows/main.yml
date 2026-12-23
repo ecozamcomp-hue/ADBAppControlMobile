@@ -1,0 +1,59 @@
+name: Build & Release APK
+
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Restore or Generate Keystore
+        uses: actions/cache@v4
+        id: keystore-cache
+        with:
+          path: release.keystore
+          key: permanent-release-keystore-v1
+
+      - name: Create Keystore if missing
+        if: steps.keystore-cache.outputs.cache-hit != 'true'
+        env:
+          PW: ${{ secrets.SIGNING_PASSWORD }}
+        run: |
+          keytool -genkeypair -v -keystore release.keystore -keyalg RSA -keysize 2048 -validity 10000 -alias adbappcontrol -storepass "$PW" -keypass "$PW" -dname "CN=ADB AppControl Mobile, OU=OpenSource, O=Community"
+
+      - name: Grant execute permission for gradlew
+        run: chmod +x gradlew
+
+      - name: Build Release APK
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.SIGNING_PASSWORD }}
+          KEY_ALIAS: adbappcontrol
+          KEY_PASSWORD: ${{ secrets.SIGNING_PASSWORD }}
+        run: ./gradlew assembleRelease
+
+      - name: Get App Version
+        id: ver
+        run: |
+          VERSION=$(grep 'versionName =' app/build/gradle.kts | cut -d '"' -f 2)
+          echo "version=$VERSION" >> $GITHUB_OUTPUT
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ steps.ver.outputs.version }}
+          name: ADB AppControl Mobile v${{ steps.ver.outputs.version }}
+          files: app/build/outputs/apk/release/app-release.apk
+          generate_release_notes: true
