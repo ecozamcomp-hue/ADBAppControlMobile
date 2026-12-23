@@ -49,8 +49,9 @@ jobs:
       - name: Get App Version
         id: ver
         run: |
-          VERSION=$(grep 'versionName =' app/build/gradle.kts | cut -d '"' -f 2)
+          VERSION=$(grep -E 'versionName' app/build.gradle.kts | sed -E 's/.*"([^"]+)".*/\1/')
           echo "version=$VERSION" >> $GITHUB_OUTPUT
+
 
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
