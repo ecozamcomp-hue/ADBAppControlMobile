@@ -26,13 +26,17 @@
 * **Защита от кирпича (Anti-Brick Guard):** системные и аппаратные пакеты (`.mcu`, `.canbus`, `.bt`, `.radio`) подсвечиваются красным и блокируются от удаления.
 * **Твики и настройки:** Private DNS, DPI, частота экрана, смена лаунчера и редактор `system` / `secure` / `global`.
 
-### Скриншоты / Screenshots
+---
 
-<p align="center">
-  <img src="docs/screen_1.png" width="30%" alt="Connection Screen" />
-  <img src="docs/screen_2.png" width="30%" alt="Apps Manager" />
-  <img src="docs/screen_3.png" width="30%" alt="Shell Console" />
-</p>
+## 🇬🇧 Overview (English)
+
+**ADB AppControl Mobile** is a native Kotlin & Jetpack Compose tool for managing phones, tablets, Android TVs, and car stereos via Wi-Fi without a computer.
+
+### Key Features
+* **Wireless ADB & Pairing:** Connect over `IP:5555` or pair Android 11+ devices using a 6-digit code.
+* **Built-in Shell Console:** Run custom shell commands with quick presets and copyable terminal logs.
+* **Anti-Brick Guard:** Locks core system services and automotive hardware packages (`.mcu`, `.canbus`, `.bt`, `.radio`) in red while allowing safe management of user apps.
+* **System Tweaks & Settings:** Configure Private DNS, display DPI, refresh rate, default launcher, and `system`, `secure`, or `global` tables.
 
 ---
 
