@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/logo.png" width="140" alt="ADB AppControl Mobile Logo" />
+  <img src="docs/banner.png" width="100%" alt="ADB AppControl Mobile Banner" />
 </p>
 
 <h1 align="center">ADB AppControl Mobile</h1>
