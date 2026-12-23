@@ -49,7 +49,15 @@
 * **内置 ADB Shell 命令行：** 支持直接运行自定义 Shell 命令、快捷指令预设及可复制的终端日志输出。
 * **防变砖保护 (Anti-Brick Guard)：** 自动识别并红色锁定系统核心组件及车载硬件驱动（`.mcu`、`.canbus`、`.bt`、`.radio` 等），安全管理第三方应用。
 * **系统微调与设置编辑器：** 支持修改 Private DNS、屏幕 DPI、刷新率、默认启动器，以及直接读写 `system`、`secure`、`global` 系统设置表。
+---
 
+### 📸 Интерфейс / Interface Preview
+
+<p align="center">
+  <img src="docs/screen_apps.png" width="42%" alt="Русский интерфейс" />
+  &nbsp;&nbsp;
+  <img src="docs/screen__apps.png" width="42%" alt="English Interface" />
+</p>
 
 ### Build from Source
 ```bash
