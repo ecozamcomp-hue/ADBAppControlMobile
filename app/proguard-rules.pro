@@ -1,0 +1,4 @@
+-keepattributes Signature
+-keepattributes InnerClasses
+-keepattributes EnclosingMethod
+-keep class io.github.muntashirakon.adb.** { *; }
