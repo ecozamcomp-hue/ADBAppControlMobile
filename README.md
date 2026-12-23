@@ -40,6 +40,17 @@
 
 ---
 
+## 🇨🇳 简介 (中文)
+
+**ADB AppControl Mobile** 是一款基于 **Kotlin + Jetpack Compose** 开发的原生无线 ADB 管理工具，无需电脑即可通过 Wi-Fi 管理智能手机、平板电脑、Android TV 和车载中控设备。
+
+### 核心功能
+* **无线 ADB 与配对：** 支持通过 `IP:5555` 连接，以及 Android 11+ 的 6 位配对码无线调试。
+* **内置 ADB Shell 命令行：** 支持直接运行自定义 Shell 命令、快捷指令预设及可复制的终端日志输出。
+* **防变砖保护 (Anti-Brick Guard)：** 自动识别并红色锁定系统核心组件及车载硬件驱动（`.mcu`、`.canbus`、`.bt`、`.radio` 等），安全管理第三方应用。
+* **系统微调与设置编辑器：** 支持修改 Private DNS、屏幕 DPI、刷新率、默认启动器，以及直接读写 `system`、`secure`、`global` 系统设置表。
+
+
 ### Build from Source
 ```bash
 ./gradlew assembleRelease
